@@ -1,0 +1,29 @@
+spring:
+  cloud:
+    gateway:
+      routes:
+        - id: clinic-service-public
+          uri: lb://CLINIC-SERVICE
+          predicates:
+            - Path=/api/public/clinics/**
+          filters:
+            - name: CircuitBreaker
+              args:
+                name: clinicService
+                fallbackUri: forward:/fallback/clinic
+
+        - id: clinic-service-admin
+          uri: lb://CLINIC-SERVICE
+          predicates:
+            - Path=/api/admin/clinics/**
+
+resilience4j:
+  circuitbreaker:
+    instances:
+      clinicService:
+        registerHealthIndicator: true
+        slidingWindowSize: 10
+        minimumNumberOfCalls: 5
+        failureRateThreshold: 50
+        waitDurationInOpenState: 10s
+        permittedNumberOfCallsInHalfOpenState: 3
