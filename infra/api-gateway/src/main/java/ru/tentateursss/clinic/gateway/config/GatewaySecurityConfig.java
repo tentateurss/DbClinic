@@ -28,11 +28,21 @@ public class GatewaySecurityConfig {
             ServerHttpSecurity http) {
 
         return http
-                .securityMatcher(ServerWebExchangeMatchers.pathMatchers("/api/public/**", "/api/admin/**"))
+                .securityMatcher(ServerWebExchangeMatchers.pathMatchers(
+                        "/api/public/**",
+                        "/api/admin/**",
+                        "/api/user/doctors/**"
+                ))
                 .csrf(ServerHttpSecurity.CsrfSpec::disable)
                 .authorizeExchange(exchange -> exchange
                         .pathMatchers(HttpMethod.GET, "/api/public/**").permitAll()
-                        .pathMatchers("/api/admin/**").hasRole("ADMIN")
+
+                        .pathMatchers("/api/admin/**")
+                        .hasRole("ADMIN")
+
+                        .pathMatchers(HttpMethod.GET, "/api/user/doctors/**")
+                        .hasAnyRole("USER", "ADMIN")
+
                         .anyExchange().denyAll()
                 )
                 .httpBasic(Customizer.withDefaults())

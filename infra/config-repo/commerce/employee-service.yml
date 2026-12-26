@@ -1,0 +1,41 @@
+server:
+  port: 8082
+
+spring:
+  datasource:
+    url: ${EMPLOYEE_DB_URL:jdbc:postgresql://localhost:5432/dbclinic?currentSchema=employee}
+    username: ${EMPLOYEE_DB_USER:postgres}
+    password: ${EMPLOYEE_DB_PASSWORD:postgres}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        default_schema: employee
+    open-in-view: false
+  cloud:
+    openfeign:
+      client:
+        config:
+          clinic-service:
+            connectTimeout: 2000
+            readTimeout: 3000
+
+clients:
+  clinic:
+    username: ${CLINIC_SERVICE_USERNAME:internal-service}
+    password: ${CLINIC_SERVICE_PASSWORD:internal-service}
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+  instance:
+    prefer-ip-address: true
+    instance-id: ${spring.application.name}:${random.uuid}
+
+springdoc:
+  paths-to-match: /api/**
+  swagger-ui:
+    operations-sorter: method
+    tags-sorter: alpha

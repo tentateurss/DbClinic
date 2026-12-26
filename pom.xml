@@ -94,5 +94,6 @@
         <module>commerce</module>
         <module>commerce/clinic-service</module>
         <module>commerce/shared</module>
+        <module>commerce/employee-service</module>
     </modules>
 </project>
