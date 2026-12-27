@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: patient-service-test
+
+  cloud:
+    config:
+      enabled: false
+    discovery:
+      enabled: false
+
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+
+eureka:
+  client:
+    enabled: false

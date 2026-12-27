@@ -32,6 +32,11 @@ spring:
           predicates:
             - Path=/api/public/doctors/clinic/*
 
+        - id: patient-admin-route
+          uri: lb://PATIENT-SERVICE
+          predicates:
+            - Path=/api/admin/patients/**
+
 resilience4j:
   circuitbreaker:
     instances:
